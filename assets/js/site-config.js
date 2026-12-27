@@ -13,5 +13,12 @@ window.SITE_CONFIG = {
     suv: 20,
     innova: 21,
     crysta: 24
-  }
+  },
+  ratesPerHour: {
+    sedan: 300,
+    suv: 400,
+    innova: 450,
+    crysta: 600
+  },
+  roundTripMinimumKmPerDay: 250
 };
