@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10231f">
-  <meta name="description" content="Book one-way drop taxis, outstation cabs, airport transfers and round trips from Tiruvannamalai. Choose your cab and send a booking enquiry.">
+  <meta name="description" content="Book one-way drop taxis, round trips, airport transfers and hourly cabs from Bangalore. Choose your vehicle and send a booking enquiry.">
   <title>GoRoute Cabs | One-way Drop Taxi & Outstation Rides</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
         <div class="hero-copy">
           <span class="eyebrow"><i></i> RELIABLE RIDES ACROSS SOUTH INDIA</span>
           <h1>Go farther.<br><em>Travel easier.</em></h1>
-          <p class="hero-description">One-way drop taxis and comfortable outstation rides from <span data-base-city>Tiruvannamalai</span> to the destinations that matter to you.</p>
+          <p class="hero-description">One-way drop taxis and comfortable outstation rides from <span data-base-city>Bangalore</span> to the destinations that matter to you.</p>
           <div class="hero-checks">
             <div><span>✓</span> One-way fare options</div>
             <div><span>✓</span> Choose a cab that fits your trip</div>
@@ -58,64 +58,111 @@
             <div><span class="section-label">LET'S GET YOU MOVING</span><h2 id="bookingTitle">Book your ride</h2></div>
             <span class="booking-chip"><i></i> Easy booking</span>
           </div>
-          <div class="trip-tabs" role="group" aria-label="Trip type">
-            <button class="trip-tab active" type="button" data-trip="one-way">One way</button>
-            <button class="trip-tab" type="button" data-trip="round-trip">Round trip</button>
-            <button class="trip-tab" type="button" data-trip="airport">Airport</button>
-            <button class="trip-tab" type="button" data-trip="hourly">Hourly</button>
+          <div class="trip-tabs trip-tabs-primary" role="group" aria-label="Trip type">
+            <button class="trip-tab active" type="button" data-trip="one-way" aria-pressed="true">ONE-WAY</button>
+            <button class="trip-tab" type="button" data-trip="round-trip" aria-pressed="false">ROUND TRIP</button>
+            <button class="trip-tab" type="button" data-trip="hourly" aria-pressed="false">HOURLY</button>
+          </div>
+          <div class="trip-tabs trip-tabs-secondary" id="oneWaySubtypes" role="group" aria-label="One-way service type">
+            <button class="sub-tab active" type="button" data-oneway-mode="outstation" aria-pressed="true">Outstation</button>
+            <button class="sub-tab" type="button" data-oneway-mode="airport" aria-pressed="false">Airport</button>
+            <button class="sub-tab" type="button" data-oneway-mode="multi-city" aria-pressed="false">Multi City</button>
           </div>
 
           <form id="bookingForm">
             <input type="hidden" id="tripType" name="tripType" value="one-way">
-            <div class="route-grid">
+            <input type="hidden" id="oneWayMode" name="oneWayMode" value="outstation">
+            <input type="hidden" id="taxMode" name="taxMode" value="included">
+            <div class="route-grid route-grid-new">
               <label class="field">
-                <span class="field-label">PICK-UP LOCATION <b>*</b></span>
-                <span class="input-wrap"><span class="pin pickup-pin">●</span><input id="pickup" name="pickup" type="text" value="Tiruvannamalai" placeholder="Enter pickup city" required autocomplete="off"></span>
+                <span class="field-label" id="pickupLabel">PICK UP LOCATION <b>*</b></span>
+                <span class="input-wrap"><span class="pin pickup-pin">●</span><input id="pickup" name="pickup" type="text" value="Bangalore (Bengaluru), Karnataka" placeholder="Enter pickup city" list="citySuggestions" required autocomplete="off"></span>
               </label>
-              <span class="route-arrow" aria-hidden="true">→</span>
+              <button class="swap-locations" id="swapLocations" type="button" aria-label="Swap pickup and drop locations" title="Swap locations">↕</button>
               <label class="field">
-                <span class="field-label">DROP LOCATION <b>*</b></span>
-                <span class="input-wrap"><span class="pin drop-pin">◆</span><input id="drop" name="drop" type="text" list="citySuggestions" placeholder="Where are you going?" required autocomplete="off"></span>
-                <datalist id="citySuggestions"><option value="Chennai"><option value="Pondicherry"><option value="Vellore"><option value="Bangalore"><option value="Madurai"><option value="Coimbatore"><option value="Trichy"><option value="Salem"><option value="Tirupati"><option value="Cuddalore"><option value="Villupuram"></datalist>
+                <span class="field-label" id="destinationLabel">DROP LOCATION <b>*</b></span>
+                <span class="input-wrap"><span class="pin drop-pin">◆</span><input id="drop" name="destination" type="text" list="citySuggestions" placeholder="Enter drop location" required autocomplete="off"></span>
               </label>
             </div>
+            <datalist id="citySuggestions">
+              <option value="Bangalore (Bengaluru), Karnataka"><option value="Chennai, Tamil Nadu"><option value="Mysore, Karnataka"><option value="Coimbatore, Tamil Nadu"><option value="Hyderabad, Telangana"><option value="Kochi, Kerala"><option value="Tirupati, Andhra Pradesh"><option value="Pondicherry"><option value="Salem, Tamil Nadu"><option value="Madurai, Tamil Nadu"><option value="Kempegowda International Airport, Bengaluru"><option value="Chennai International Airport">
+            </datalist>
 
-            <div class="stops-area">
-              <button class="add-stop" id="addStop" type="button">＋ Add an intermediate stop</button>
+            <div class="stops-area booking-stops" id="stopsArea" hidden>
+              <div class="stops-toolbar"><span>STOPS ON YOUR ROUTE</span><button class="add-stop" id="addStop" type="button">＋ Add Stop</button></div>
               <div class="stops-list" id="stopsList"></div>
-              <small>Include up to 10 stops along your journey.</small>
+              <small>Add places you want to visit before reaching your destination.</small>
             </div>
 
-            <div class="form-row three">
-              <label class="field"><span class="field-label">TRAVEL DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="travelDate" name="travelDate" type="date" required></span></label>
+            <div class="form-row two booking-date-row" id="oneWayDateFields">
+              <label class="field"><span class="field-label">START DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="travelDate" name="travelDate" type="date" required></span></label>
               <label class="field"><span class="field-label">PICK-UP TIME <b>*</b></span><span class="input-wrap"><span class="pin">◷</span><input id="travelTime" name="travelTime" type="time" value="09:00" required></span></label>
-              <label class="field"><span class="field-label">DISTANCE (KM)</span><span class="input-wrap"><span class="pin">↔</span><input id="distanceKm" name="distanceKm" type="number" min="1" step="1" placeholder="Enter km"></span></label>
-            </div>
-            <small class="field-note" id="distanceNote">For selected popular routes, an approximate distance can be filled in. Please verify it before booking.</small>
-
-            <div class="form-row two">
-              <label class="field"><span class="field-label">YOUR NAME <b>*</b></span><span class="input-wrap"><span class="pin">♙</span><input id="customerName" name="customerName" type="text" placeholder="Enter your name" required></span></label>
-              <label class="field"><span class="field-label">MOBILE NUMBER <b>*</b></span><span class="input-wrap"><span class="pin">+91</span><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" placeholder="10-digit mobile number" required></span></label>
-            </div>
-            <div class="form-row two">
-              <label class="field"><span class="field-label">EMAIL <small>(OPTIONAL)</small></span><span class="input-wrap"><span class="pin">✉</span><input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com"></span></label>
-              <label class="field"><span class="field-label">PASSENGERS</span><span class="input-wrap"><span class="pin">♧</span><select id="passengers" name="passengers"><option>1 passenger</option><option>2 passengers</option><option selected>3 passengers</option><option>4 passengers</option><option>5 passengers</option><option>6 passengers</option><option>7 passengers</option></select></span></label>
             </div>
 
-            <div class="vehicle-heading"><span class="field-label">CHOOSE YOUR VEHICLE</span><small>Pick the space you need</small></div>
+            <div class="booking-conditional" id="roundTripFields" hidden>
+              <div class="form-row two">
+                <label class="field"><span class="field-label">START DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="roundStartDate" name="roundStartDate" type="date"></span></label>
+                <label class="field"><span class="field-label">END DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="roundEndDate" name="roundEndDate" type="date"></span></label>
+              </div>
+              <div class="form-row two">
+                <label class="field"><span class="field-label">PICK-UP TIME <b>*</b></span><span class="input-wrap"><span class="pin">◷</span><input id="roundPickupTime" name="roundPickupTime" type="time" value="09:00"></span></label>
+                <label class="field"><span class="field-label">DROP TIME <b>*</b></span><span class="input-wrap"><span class="pin">◷</span><input id="roundDropTime" name="roundDropTime" type="time" value="21:30"></span></label>
+              </div>
+              <div class="round-trip-info" id="roundTripInfo">🗓️ <strong>1 Day Round Trip</strong> <span>• Minimum 250 KM Included (1 × 250 KM/day)</span></div>
+            </div>
+
+            <div class="booking-conditional" id="hourlyFields" hidden>
+              <div class="form-row two">
+                <label class="field"><span class="field-label">START DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="hourlyDate" name="hourlyDate" type="date"></span></label>
+                <label class="field"><span class="field-label">PICK-UP TIME <b>*</b></span><span class="input-wrap"><span class="pin">◷</span><input id="hourlyTime" name="hourlyTime" type="time" value="09:00"></span></label>
+              </div>
+              <div class="duration-block">
+                <span class="field-label">RENTAL DURATION</span>
+                <div class="duration-options" role="group" aria-label="Rental duration">
+                  <button type="button" class="duration-option active" data-duration="5" aria-pressed="true">5 Hours</button>
+                  <button type="button" class="duration-option" data-duration="8" aria-pressed="false">8 Hours</button>
+                  <button type="button" class="duration-option" data-duration="10" aria-pressed="false">10 Hours</button>
+                  <button type="button" class="duration-option" data-duration="12" aria-pressed="false">12 Hours</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="taxes-row">
+              <div class="taxes-toggle" role="group" aria-label="Toll and tax preference">
+                <button type="button" class="tax-option" data-tax="excluded" aria-pressed="false">EXCL. TOLLS &amp; TAXES</button>
+                <button type="button" class="tax-option active" data-tax="included" aria-pressed="true">INCL. TOLLS &amp; TAXES</button>
+              </div>
+              <span class="tax-info" title="Choose how tolls and taxes should be handled in the operator's quote. Final inclusion and amounts must be confirmed by the operator." aria-label="Tolls and taxes information">i</span>
+            </div>
+
+            <div class="distance-details" id="distanceDetails">
+              <label class="field"><span class="field-label" id="distanceLabel">APPROX. ONE-WAY DISTANCE (KM)</span><span class="input-wrap"><span class="pin">↔</span><input id="distanceKm" name="distanceKm" type="number" min="1" step="1" placeholder="Enter distance for fare estimate"></span></label>
+              <small class="field-note" id="distanceNote">Popular Bangalore routes fill an approximate distance automatically. Check the road distance before booking.</small>
+            </div>
+
+            <div class="vehicle-heading"><span class="field-label">SELECT YOUR VEHICLE</span><small id="vehicleRateHint">Outstation rates</small></div>
             <div class="vehicle-options" id="vehicleOptions">
-              <label class="vehicle-option selected"><input type="radio" name="vehicle" value="Sedan" checked><span class="car-mini">🚘</span><span><b>Sedan</b><small>Up to 4</small><strong data-rate="sedan">₹15/km</strong></span><i></i></label>
-              <label class="vehicle-option"><input type="radio" name="vehicle" value="SUV"><span class="car-mini">🚙</span><span><b>SUV</b><small>Up to 6</small><strong data-rate="suv">₹20/km</strong></span><i></i></label>
-              <label class="vehicle-option"><input type="radio" name="vehicle" value="Innova"><span class="car-mini">🚐</span><span><b>Innova</b><small>Up to 7</small><strong data-rate="innova">₹21/km</strong></span><i></i></label>
-              <label class="vehicle-option"><input type="radio" name="vehicle" value="Crysta"><span class="car-mini">🚐</span><span><b>Crysta</b><small>Premium</small><strong data-rate="crysta">₹24/km</strong></span><i></i></label>
+              <label class="vehicle-option selected"><input type="radio" name="vehicle" value="Sedan" checked><span class="car-mini">🚘</span><span><b>SEDAN</b><small>Up to 4 passengers</small><strong data-vehicle-price="Sedan">₹15/KM</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="SUV"><span class="car-mini">🚙</span><span><b>SUV</b><small>Up to 6 passengers</small><strong data-vehicle-price="SUV">₹20/KM</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="Innova"><span class="car-mini">🚐</span><span><b>INNOVA</b><small>Up to 7 passengers</small><strong data-vehicle-price="Innova">₹21/KM</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="Crysta"><span class="car-mini">🚐</span><span><b>CRYSTA</b><small>Premium comfort</small><strong data-vehicle-price="Crysta">₹24/KM</strong></span><i></i></label>
             </div>
 
             <div class="fare-box">
-              <div><span class="fare-caption">ESTIMATED BASE FARE</span><strong id="fareAmount">Add route details</strong><small id="fareNote">Enter a destination and distance to calculate.</small></div>
+              <div><span class="fare-caption" id="fareCaption">ESTIMATED BASE FARE</span><strong id="fareAmount">Add route details</strong><small id="fareNote">Choose a destination and enter distance to estimate your fare.</small></div>
               <span class="fare-mark">₹</span>
             </div>
-            <p class="disclaimer">Indicative estimate only. Final fare, tolls, parking, permits and applicable taxes are confirmed by the cab operator.</p>
-            <button class="submit-button" type="submit">Request booking on WhatsApp <span>↗</span></button>
+            <p class="disclaimer" id="fareDisclaimer">Indicative estimate only. Final fare and toll/tax treatment are confirmed by the cab operator.</p>
+
+            <div class="form-row two customer-fields">
+              <label class="field"><span class="field-label">YOUR NAME <b>*</b></span><span class="input-wrap"><span class="pin">♙</span><input id="customerName" name="customerName" type="text" placeholder="Enter your name" required></span></label>
+              <label class="field"><span class="field-label">MOBILE NUMBER <b>*</b></span><span class="input-wrap"><span class="pin">+91</span><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" placeholder="10-digit mobile number" required></span></label>
+            </div>
+            <div class="form-row two customer-fields">
+              <label class="field"><span class="field-label">EMAIL <small>(OPTIONAL)</small></span><span class="input-wrap"><span class="pin">✉</span><input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com"></span></label>
+              <label class="field"><span class="field-label">PASSENGERS</span><span class="input-wrap"><span class="pin">♧</span><select id="passengers" name="passengers"><option>1 passenger</option><option>2 passengers</option><option selected>3 passengers</option><option>4 passengers</option><option>5 passengers</option><option>6 passengers</option><option>7 passengers</option></select></span></label>
+            </div>
+            <button class="submit-button" type="submit">CHECK FARE / REQUEST BOOKING <span>↗</span></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             <p class="privacy-note">No payment is collected on this page. Your enquiry is not a confirmed reservation.</p>
           </form>
@@ -142,12 +189,12 @@
     </div></section>
 
     <section class="routes-section section" id="routes"><div class="container">
-      <div class="section-heading"><div><span class="section-label">POPULAR DESTINATIONS</span><h2>Where will you<br><em>go next?</em></h2></div><p>Start with a frequently requested route from Tiruvannamalai. Select a destination to fill the booking form.</p></div>
+      <div class="section-heading"><div><span class="section-label">POPULAR DESTINATIONS</span><h2>Where will you<br><em>go next?</em></h2></div><p>Start with a frequently requested route from Bangalore. Select a destination to fill the booking form.</p></div>
       <div class="route-cards">
-        <button class="route-card" type="button" data-route="Chennai" data-distance="200"><span>01 / CITY RIDE</span><b>Tiruvannamalai <i>→</i> Chennai</b><small>Approx. 200 km</small><strong>Choose route ↗</strong></button>
-        <button class="route-card" type="button" data-route="Pondicherry" data-distance="110"><span>02 / COASTAL RIDE</span><b>Tiruvannamalai <i>→</i> Pondicherry</b><small>Approx. 110 km</small><strong>Choose route ↗</strong></button>
-        <button class="route-card" type="button" data-route="Bangalore" data-distance="210"><span>03 / OUTSTATION</span><b>Tiruvannamalai <i>→</i> Bangalore</b><small>Approx. 210 km</small><strong>Choose route ↗</strong></button>
-        <button class="route-card" type="button" data-route="Vellore" data-distance="85"><span>04 / CITY RIDE</span><b>Tiruvannamalai <i>→</i> Vellore</b><small>Approx. 85 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Chennai, Tamil Nadu" data-distance="350"><span>01 / OUTSTATION</span><b>Bangalore <i>→</i> Chennai</b><small>Approx. 350 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Mysore, Karnataka" data-distance="145"><span>02 / CITY RIDE</span><b>Bangalore <i>→</i> Mysore</b><small>Approx. 145 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Coimbatore, Tamil Nadu" data-distance="360"><span>03 / OUTSTATION</span><b>Bangalore <i>→</i> Coimbatore</b><small>Approx. 360 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Hyderabad, Telangana" data-distance="570"><span>04 / OUTSTATION</span><b>Bangalore <i>→</i> Hyderabad</b><small>Approx. 570 km</small><strong>Choose route ↗</strong></button>
       </div>
       <p class="route-disclaimer">Route distances are sample estimates and may vary by pickup point, drop point and selected road.</p>
     </div></section>
@@ -187,7 +234,7 @@
   </main>
 
   <footer class="footer"><div class="container footer-main">
-    <div class="footer-brand"><a class="brand" href="#home"><span class="brand-icon"><svg viewBox="0 0 48 48"><path d="M8 28 12 17a5 5 0 0 1 4.7-3.3h14.6A5 5 0 0 1 36 17l4 11v9a2 2 0 0 1-2 2h-3v-4H13v4h-3a2 2 0 0 1-2-2v-9Z"/><path d="m14 25 2.5-7h15l2.5 7Z" class="glass"/><circle cx="16.5" cy="30" r="2.2"/><circle cx="31.5" cy="30" r="2.2"/></svg></span><span class="brand-text"><strong data-brand-name>GoRoute Cabs</strong><small>OUTSTATION · DROP TAXI</small></span></a><p>Comfortable cab journeys for outstation travel, airport transfers and local trips.</p><small>Based in <b data-base-city>Tiruvannamalai</b> · Serving South India</small></div>
+    <div class="footer-brand"><a class="brand" href="#home"><span class="brand-icon"><svg viewBox="0 0 48 48"><path d="M8 28 12 17a5 5 0 0 1 4.7-3.3h14.6A5 5 0 0 1 36 17l4 11v9a2 2 0 0 1-2 2h-3v-4H13v4h-3a2 2 0 0 1-2-2v-9Z"/><path d="m14 25 2.5-7h15l2.5 7Z" class="glass"/><circle cx="16.5" cy="30" r="2.2"/><circle cx="31.5" cy="30" r="2.2"/></svg></span><span class="brand-text"><strong data-brand-name>GoRoute Cabs</strong><small>OUTSTATION · DROP TAXI</small></span></a><p>Comfortable cab journeys for outstation travel, airport transfers and local trips.</p><small>Based in <b data-base-city>Bangalore</b> · Serving South India</small></div>
     <div><h3>Explore</h3><a href="#booking">Book a cab</a><a href="#services">Our services</a><a href="#routes">Popular routes</a><a href="#fleet">Our fleet</a></div>
     <div><h3>Travel options</h3><a href="#booking" data-set-trip="one-way">One-way drop</a><a href="#booking" data-set-trip="round-trip">Round trip</a><a href="#booking" data-set-trip="airport">Airport transfer</a><a href="#booking" data-set-trip="hourly">Hourly rental</a></div>
     <div><h3>Get in touch</h3><p id="contactPlaceholder">Add your business phone, email and WhatsApp number in site-config.js before publishing.</p><a id="footerPhone" href="#" hidden></a><a id="footerEmail" href="#" hidden></a><a class="footer-book" href="#booking">Send a booking enquiry ↗</a></div>
