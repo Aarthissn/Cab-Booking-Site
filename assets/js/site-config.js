@@ -3,11 +3,11 @@
  * WhatsApp format: country code + mobile number, digits only (example: 919876543210).
  */
 window.SITE_CONFIG = {
-  brandName: "GoRoute Cabs",
-  baseCity: "Tiruvannamalai",
-  phone: "",
-  whatsappNumber: "",
-  email: "",
+  brandName: "RAJ HoLIDAY TRAVELS",
+  baseCity: "Bangalore",
+  phone: "+91 9941412388",
+  whatsappNumber: "9941412388",
+  email: "aarthiramesh64@gmail.com",
   ratesPerKm: {
     sedan: 15,
     suv: 20,
