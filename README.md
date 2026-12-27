@@ -25,6 +25,16 @@ A responsive HTML, CSS and JavaScript cab booking website with a two-step bookin
 - **Round trip:** start/end dates, pickup/drop times, optional stops and minimum distance per day.
 - **Hourly:** date, pickup time and 5, 8, 10 or 12-hour rental package.
 
+## Vehicle rates
+
+One-way/outstation rates: Sedan ₹15/km, SUV ₹20/km, Innova ₹21/km, Crysta ₹24/km.
+
+Round-trip rates: Sedan ₹13/km, SUV ₹18/km, Innova ₹19/km, Crysta ₹22/km.
+
+Hourly rates: Sedan ₹300/hour, SUV ₹400/hour, Innova ₹450/hour, Crysta ₹600/hour.
+
+The rate table changes automatically when the customer switches between One-way and Round Trip. The selected rate is also included in the fare summary and WhatsApp enquiry.
+
 ## Business configuration
 
 Edit \`assets/js/site-config.js\`:
