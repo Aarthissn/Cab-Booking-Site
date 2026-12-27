@@ -9,3 +9,68 @@
 @media(max-width:1000px){.hero-layout{grid-template-columns:.75fr 1.25fr;gap:30px}.booking-card{padding:22px}.vehicle-options{grid-template-columns:repeat(2,1fr)}.service-grid,.route-cards,.fleet-grid{grid-template-columns:repeat(2,1fr)}.steps-layout{gap:45px}.faq-layout{gap:45px}.footer-main{gap:25px}}
 @media(max-width:720px){.container{width:min(100% - 30px,560px)}.topline-inner{height:31px}.topline-inner>span:last-child{display:none}.header{height:66px}.menu-toggle{display:flex;flex-direction:column;gap:4px;border:0;background:#f1f5ed;border-radius:6px;padding:10px}.menu-toggle span{width:18px;height:2px;background:#294c3a}.nav-links{display:none;position:absolute;left:0;right:0;top:66px;padding:16px 20px 20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(0,0,0,.06);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links>a{padding:12px 4px}.nav-links .nav-button{text-align:center;margin-top:6px}.hero{padding:42px 0 63px}.hero-layout{grid-template-columns:1fr;gap:25px}.hero-copy{padding:8px 0 0}.hero h1{font-size:52px;margin:18px 0 13px}.hero-description{font-size:12px}.hero-checks{gap:9px;margin-top:18px}.hero-note{margin-top:20px;padding-top:15px}.booking-card{padding:19px 16px;border-radius:12px}.booking-head h2{font-size:22px}.trip-tab{font-size:9px;padding:9px 1px}.form-row.three{grid-template-columns:1fr 1fr}.form-row.three .field:last-child{grid-column:1/-1}.vehicle-options{grid-template-columns:repeat(2,1fr)}.vehicle-option{padding:9px}.trust-items{grid-template-columns:1fr 1fr;gap:17px;padding:18px 0}.section{padding:60px 0}.section-heading{display:block;margin-bottom:22px}.section-heading>p{margin-top:15px}.section-heading h2,.steps-layout h2,.faq-layout h2{font-size:36px}.service-grid,.route-cards,.fleet-grid{grid-template-columns:1fr 1fr;gap:9px}.service-card{padding:15px}.service-card h3{font-size:12px}.service-card p{font-size:9px;min-height:68px}.route-card{padding:13px}.route-card>b{font-size:10px;line-height:1.5}.fleet-art{height:95px;font-size:46px}.fleet-body{padding:12px}.steps-layout,.faq-layout{grid-template-columns:1fr;gap:28px}.steps-layout h2{font-size:39px}.last-call-inner{align-items:flex-start;flex-direction:column;gap:18px}.last-call h2{font-size:38px}.footer-main{grid-template-columns:1fr 1fr;gap:30px 18px}.footer-bottom{flex-direction:column;line-height:1.7}}
 @media(max-width:390px){.container{width:calc(100% - 24px)}.booking-card{padding:17px 12px}.route-grid{grid-template-columns:1fr 15px 1fr;gap:4px}.input-wrap{padding:0 6px}.input-wrap input,.input-wrap select{font-size:9px}.pin{margin-right:4px}.car-mini{font-size:17px}.vehicle-option{gap:4px;padding:7px 4px}.vehicle-option b{font-size:8px}.service-grid,.route-cards,.fleet-grid{grid-template-columns:1fr}.service-card p{min-height:0}.route-card>b{font-size:12px}.fleet-art{height:115px}}
+
+
+/* Booking tabs and trip-specific controls */
+.trip-tabs-primary{grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;border-radius:10px;margin-bottom:6px}
+.trip-tabs-primary .trip-tab{font-size:11px;padding:12px 5px;border-radius:8px;letter-spacing:.02em}
+.trip-tabs-primary .trip-tab.active{background:#08704d;box-shadow:0 5px 12px rgba(7,93,65,.2);outline:2px solid #d7c34d;outline-offset:2px}
+.trip-tabs-secondary{grid-template-columns:repeat(3,1fr);background:#f0f4f1;margin-bottom:20px;padding:5px;gap:5px}
+.trip-tabs-secondary .sub-tab{background:transparent;border:1px solid transparent;border-radius:7px;color:#53675e;font-size:10px;font-weight:800;padding:10px 5px;cursor:pointer}
+.trip-tabs-secondary .sub-tab.active{background:#fff;color:#08704d;border-color:#08704d}
+.trip-tabs[hidden],.booking-conditional[hidden],.booking-stops[hidden],.distance-details[hidden],.booking-date-row[hidden]{display:none!important}
+.route-grid-new{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:8px;margin-bottom:13px}
+.route-grid-new .input-wrap{height:48px;border-radius:8px;padding:0 12px}
+.route-grid-new .input-wrap input{font-size:11px}
+.swap-locations{width:34px;height:34px;margin-top:18px;border:1.5px solid #0a7654;background:#fff;color:#0a7654;border-radius:50%;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(12,75,52,.08)}
+.booking-date-row{margin-top:13px}
+.booking-conditional{display:block}
+.booking-conditional .form-row{margin-top:12px}
+.booking-stops{border:1px dashed #b9d2c7;border-radius:8px;padding:11px 13px;margin:13px 0}
+.stops-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stops-toolbar>span{font-size:8px;letter-spacing:.1em;font-weight:800;color:#708379}
+.stops-toolbar .add-stop{background:#08704d;color:#fff;padding:8px 12px;border-radius:6px;font-size:9px}
+.round-trip-info{margin-top:13px;padding:13px 14px;background:#eaf6f0;border:1px solid #cce5d8;color:#234d3b;border-radius:7px;font-size:10px}
+.round-trip-info strong{font-weight:800}
+.round-trip-info span{color:#587566}
+.duration-block{margin-top:16px}
+.duration-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.duration-option{border:1px solid #c7e0d6;background:#fff;color:#26745e;border-radius:30px;padding:10px 5px;font-size:10px;font-weight:800;cursor:pointer}
+.duration-option.active{border-color:#0b7655;background:#f0f7f2;box-shadow:inset 0 0 0 1px #0b7655}
+.taxes-row{display:flex;align-items:center;justify-content:center;position:relative;margin:18px 0 19px}
+.taxes-toggle{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:11px;background:#f0f4f1;max-width:500px;width:72%;border:1px solid #e0e8e3}
+.tax-option{border:0;border-radius:8px;padding:12px 8px;background:transparent;color:#6c7e73;font-size:9px;font-weight:800;cursor:pointer}
+.tax-option.active{background:#08704d;color:#fff;box-shadow:0 4px 10px rgba(7,93,65,.18)}
+.tax-info{position:absolute;right:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #cbded3;color:#0b7655;font:italic 700 15px Georgia;background:#fff;box-shadow:0 2px 8px rgba(14,53,37,.08)}
+.distance-details{margin:0 0 14px}
+.distance-details .input-wrap{height:40px}
+.vehicle-heading{margin-top:14px}
+.vehicle-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vehicle-option{min-height:116px;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:12px 5px}
+.vehicle-option>span:nth-child(2){align-items:center}
+.vehicle-option .car-mini{font-size:27px;line-height:1.1}
+.vehicle-option b{font-size:10px;letter-spacing:.04em}
+.vehicle-option small{font-size:8px}
+.vehicle-option strong{font-size:10px}
+.vehicle-option>i{position:absolute;top:8px;right:8px}
+.customer-fields{margin-top:14px}
+.fare-box{margin-top:17px}
+@media(max-width:720px){
+  .trip-tabs-primary .trip-tab{font-size:9px;padding:11px 2px}
+  .trip-tabs-secondary .sub-tab{font-size:9px;padding:9px 2px}
+  .route-grid-new{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:5px}
+  .route-grid-new .input-wrap{height:43px;padding:0 7px}
+  .swap-locations{width:28px;height:28px;font-size:15px}
+  .taxes-toggle{width:86%}
+  .tax-option{font-size:8px;padding:11px 4px}
+  .duration-options{grid-template-columns:repeat(2,1fr)}
+  .vehicle-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vehicle-option{min-height:105px}
+}
+@media(max-width:390px){
+  .route-grid-new{grid-template-columns:1fr}
+  .swap-locations{margin:0 auto;transform:rotate(90deg)}
+  .route-grid-new .field-label{margin-bottom:5px}
+  .taxes-toggle{width:100%}
+  .tax-info{right:-2px;top:-35px}
+}
