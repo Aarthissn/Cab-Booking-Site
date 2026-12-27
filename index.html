@@ -72,7 +72,6 @@
           <form id="bookingForm">
             <input type="hidden" id="tripType" name="tripType" value="one-way">
             <input type="hidden" id="oneWayMode" name="oneWayMode" value="outstation">
-            <input type="hidden" id="taxMode" name="taxMode" value="included">
             <div class="route-grid route-grid-new">
               <label class="field">
                 <span class="field-label" id="pickupLabel">PICK UP LOCATION <b>*</b></span>
@@ -127,14 +126,6 @@
               </div>
             </div>
 
-            <div class="taxes-row">
-              <div class="taxes-toggle" role="group" aria-label="Toll and tax preference">
-                <button type="button" class="tax-option" data-tax="excluded" aria-pressed="false">EXCL. TOLLS &amp; TAXES</button>
-                <button type="button" class="tax-option active" data-tax="included" aria-pressed="true">INCL. TOLLS &amp; TAXES</button>
-              </div>
-              <span class="tax-info" title="Choose how tolls and taxes should be handled in the operator's quote. Final inclusion and amounts must be confirmed by the operator." aria-label="Tolls and taxes information">i</span>
-            </div>
-
             <div class="distance-details" id="distanceDetails">
               <label class="field"><span class="field-label" id="distanceLabel">APPROX. ONE-WAY DISTANCE (KM)</span><span class="input-wrap"><span class="pin">↔</span><input id="distanceKm" name="distanceKm" type="number" min="1" step="1" placeholder="Enter distance for fare estimate"></span></label>
               <small class="field-note" id="distanceNote">Popular Bangalore routes fill an approximate distance automatically. Check the road distance before booking.</small>
@@ -148,12 +139,6 @@
               <label class="vehicle-option"><input type="radio" name="vehicle" value="Crysta"><span class="car-mini">🚐</span><span><b>CRYSTA</b><small>Premium comfort</small><strong data-vehicle-price="Crysta">₹24/KM</strong></span><i></i></label>
             </div>
 
-            <div class="fare-box">
-              <div><span class="fare-caption" id="fareCaption">ESTIMATED BASE FARE</span><strong id="fareAmount">Add route details</strong><small id="fareNote">Choose a destination and enter distance to estimate your fare.</small></div>
-              <span class="fare-mark">₹</span>
-            </div>
-            <p class="disclaimer" id="fareDisclaimer">Indicative estimate only. Final fare and toll/tax treatment are confirmed by the cab operator.</p>
-
             <div class="form-row two customer-fields">
               <label class="field"><span class="field-label">YOUR NAME <b>*</b></span><span class="input-wrap"><span class="pin">♙</span><input id="customerName" name="customerName" type="text" placeholder="Enter your name" required></span></label>
               <label class="field"><span class="field-label">MOBILE NUMBER <b>*</b></span><span class="input-wrap"><span class="pin">+91</span><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" placeholder="10-digit mobile number" required></span></label>
@@ -162,13 +147,108 @@
               <label class="field"><span class="field-label">EMAIL <small>(OPTIONAL)</small></span><span class="input-wrap"><span class="pin">✉</span><input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com"></span></label>
               <label class="field"><span class="field-label">PASSENGERS</span><span class="input-wrap"><span class="pin">♧</span><select id="passengers" name="passengers"><option>1 passenger</option><option>2 passengers</option><option selected>3 passengers</option><option>4 passengers</option><option>5 passengers</option><option>6 passengers</option><option>7 passengers</option></select></span></label>
             </div>
-            <button class="submit-button" type="submit">CHECK FARE / REQUEST BOOKING <span>↗</span></button>
+            <button class="submit-button" type="submit">CHECK FARE NOW <span>↗</span></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             <p class="privacy-note">No payment is collected on this page. Your enquiry is not a confirmed reservation.</p>
           </form>
         </section>
       </div>
       <div class="hero-bottom"></div>
+    </section>
+
+    <section class="fare-review-section" id="fareReview" hidden aria-labelledby="reviewTitle">
+      <div class="fare-review-shell">
+        <div class="fare-review-topline"></div>
+        <header class="fare-review-heading">
+          <button class="review-back-top" id="reviewBackTop" type="button" aria-label="Back to booking form">← Back</button>
+          <h2 id="reviewTitle">One-Way Trip — Fare Summary</h2>
+          <span class="review-step">FARE REVIEW</span>
+        </header>
+
+        <div class="review-vehicle-grid" id="reviewVehicleGrid" aria-label="Choose your vehicle">
+          <button class="review-vehicle selected" type="button" data-review-vehicle="Sedan" aria-pressed="true"><span class="review-car">🚘</span><b>Sedan</b><strong data-review-price="Sedan">₹—</strong></button>
+          <button class="review-vehicle" type="button" data-review-vehicle="SUV" aria-pressed="false"><span class="review-car">🚙</span><b>SUV</b><strong data-review-price="SUV">₹—</strong></button>
+          <button class="review-vehicle" type="button" data-review-vehicle="Innova" aria-pressed="false"><span class="review-car">🚐</span><b>Innova</b><strong data-review-price="Innova">₹—</strong></button>
+          <button class="review-vehicle" type="button" data-review-vehicle="Crysta" aria-pressed="false"><span class="review-car">🚐</span><b>Innova Crysta</b><strong data-review-price="Crysta">₹—</strong></button>
+        </div>
+
+        <div class="review-tax-options">
+          <label class="review-switch-card">
+            <span class="switch-control"><input id="reviewTolls" type="checkbox" checked><span class="switch-track"></span></span>
+            <span><b>TOLL &amp; STATE TAX</b><small id="tollStateLabel">INCLUSIVE FARE</small></span>
+          </label>
+          <label class="review-switch-card">
+            <span class="switch-control"><input id="reviewGst" type="checkbox"><span class="switch-track"></span></span>
+            <span><b>ADD 5% GST</b><small>OFFICIAL TAX INVOICE</small></span>
+          </label>
+        </div>
+
+        <div class="review-route-card">
+          <div class="review-route-line">
+            <span class="route-marker pickup-marker"></span>
+            <div><small>PICKUP LOCATION</small><strong id="reviewPickup">Bangalore (Bengaluru), Karnataka</strong></div>
+          </div>
+          <div class="review-route-line" id="reviewStopsRow" hidden>
+            <span class="route-marker stop-marker"></span>
+            <div><small>INTERMEDIATE STOPS</small><strong id="reviewStops"></strong></div>
+          </div>
+          <div class="review-route-line">
+            <span class="route-marker drop-marker"></span>
+            <div><small id="reviewDropLabel">DROP LOCATION</small><strong id="reviewDrop">Destination</strong></div>
+          </div>
+          <div class="review-trip-meta" id="reviewTripMeta"></div>
+        </div>
+
+        <div class="review-accordions">
+          <details class="review-accordion" open>
+            <summary>Inclusions <span>⌃</span></summary>
+            <ul id="reviewInclusions">
+              <li>Estimated trip distance and base fare</li>
+              <li>Air-conditioned vehicle with driver, subject to availability</li>
+              <li>Fuel and driver allowance as confirmed in the final quote</li>
+              <li>Toll and state-tax preference shown above</li>
+            </ul>
+          </details>
+          <details class="review-accordion exclusions">
+            <summary>Exclusions <span>⌄</span></summary>
+            <ul>
+              <li>Parking, airport entry and waiting charges unless stated in the confirmed quote</li>
+              <li>State permits, interstate taxes or entry fees unless stated as included</li>
+              <li>Extra kilometres, extra hours or itinerary changes beyond the agreed trip</li>
+              <li>Personal expenses and any items not listed in the confirmed quote</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="review-policy-note">Fare shown is an estimate based on the selected vehicle and trip details. Toll inclusion, GST applicability and final charges must be confirmed by the operator before the trip.</div>
+
+        <div class="review-terms">
+          <label class="accept-terms"><input type="checkbox" id="acceptTerms"><span>I ACCEPT THE</span></label>
+          <a href="#termsConditions" class="policy-link" data-policy-link="termsConditions">TERMS &amp; CONDITIONS</a>
+          <span>&amp;</span>
+          <a href="#refundPolicy" class="policy-link" data-policy-link="refundPolicy">REFUND POLICY</a>
+          <p class="terms-error" id="termsError" role="status" aria-live="polite"></p>
+        </div>
+
+        <details class="policy-details" id="termsConditions">
+          <summary>Terms &amp; Conditions</summary>
+          <p>This website provides an estimated fare and submits a booking enquiry. A booking is confirmed only after the operator verifies vehicle availability, trip details and the final fare. Any inclusions, waiting time, extra distance, permits and additional charges must be agreed with the operator before travel.</p>
+        </details>
+        <details class="policy-details" id="refundPolicy">
+          <summary>Refund Policy</summary>
+          <p>This website does not collect payment. For a confirmed booking, cancellation, rescheduling and any applicable refund are handled by the operator under the cancellation terms communicated at confirmation. Please obtain the final cancellation terms before paying the operator.</p>
+        </details>
+
+        <footer class="review-footer">
+          <div class="review-total">
+            <small>EST. FARE</small>
+            <strong id="reviewGrandTotal">₹—</strong>
+            <span id="reviewFareBreakdown">Selected vehicle estimate</span>
+          </div>
+          <button class="review-back-button" id="reviewBack" type="button">BACK</button>
+          <button class="confirm-booking-button" id="confirmBooking" type="button">CONFIRM BOOKING <span>↗</span></button>
+        </footer>
+      </div>
     </section>
 
     <section class="trust-strip"><div class="container trust-items">
