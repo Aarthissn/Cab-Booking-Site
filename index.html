@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10231f">
+  <meta name="description" content="Book one-way drop taxis, outstation cabs, airport transfers and round trips from Tiruvannamalai. Choose your cab and send a booking enquiry.">
+  <title>GoRoute Cabs | One-way Drop Taxi & Outstation Rides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="topline">
+    <div class="container topline-inner">
+      <span><i class="live-dot"></i> Your journey, made simpler</span>
+      <span>Outstation rides <b>·</b> Airport transfers <b>·</b> Local rentals</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="GoRoute Cabs home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M8 28 12 17a5 5 0 0 1 4.7-3.3h14.6A5 5 0 0 1 36 17l4 11v9a2 2 0 0 1-2 2h-3v-4H13v4h-3a2 2 0 0 1-2-2v-9Z"/><path d="m14 25 2.5-7h15l2.5 7Z" class="glass"/><circle cx="16.5" cy="30" r="2.2"/><circle cx="31.5" cy="30" r="2.2"/></svg>
+        </span>
+        <span class="brand-text"><strong data-brand-name>GoRoute Cabs</strong><small>OUTSTATION · DROP TAXI</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking">Book a cab</a><a href="#services">Services</a><a href="#routes">Popular routes</a><a href="#fleet">Our fleet</a><a href="#faqs">FAQs</a>
+        <a class="nav-button" href="#booking">Get a fare <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> RELIABLE RIDES ACROSS SOUTH INDIA</span>
+          <h1>Go farther.<br><em>Travel easier.</em></h1>
+          <p class="hero-description">One-way drop taxis and comfortable outstation rides from <span data-base-city>Tiruvannamalai</span> to the destinations that matter to you.</p>
+          <div class="hero-checks">
+            <div><span>✓</span> One-way fare options</div>
+            <div><span>✓</span> Choose a cab that fits your trip</div>
+            <div><span>✓</span> Quick booking enquiry on WhatsApp</div>
+          </div>
+          <div class="hero-note"><span class="spark">✦</span><span><b>Plan your trip in minutes</b><small>Enter your route to view an indicative fare.</small></span></div>
+        </div>
+
+        <section class="booking-card" id="booking" aria-labelledby="bookingTitle">
+          <div class="booking-head">
+            <div><span class="section-label">LET'S GET YOU MOVING</span><h2 id="bookingTitle">Book your ride</h2></div>
+            <span class="booking-chip"><i></i> Easy booking</span>
+          </div>
+          <div class="trip-tabs" role="group" aria-label="Trip type">
+            <button class="trip-tab active" type="button" data-trip="one-way">One way</button>
+            <button class="trip-tab" type="button" data-trip="round-trip">Round trip</button>
+            <button class="trip-tab" type="button" data-trip="airport">Airport</button>
+            <button class="trip-tab" type="button" data-trip="hourly">Hourly</button>
+          </div>
+
+          <form id="bookingForm">
+            <input type="hidden" id="tripType" name="tripType" value="one-way">
+            <div class="route-grid">
+              <label class="field">
+                <span class="field-label">PICK-UP LOCATION <b>*</b></span>
+                <span class="input-wrap"><span class="pin pickup-pin">●</span><input id="pickup" name="pickup" type="text" value="Tiruvannamalai" placeholder="Enter pickup city" required autocomplete="off"></span>
+              </label>
+              <span class="route-arrow" aria-hidden="true">→</span>
+              <label class="field">
+                <span class="field-label">DROP LOCATION <b>*</b></span>
+                <span class="input-wrap"><span class="pin drop-pin">◆</span><input id="drop" name="drop" type="text" list="citySuggestions" placeholder="Where are you going?" required autocomplete="off"></span>
+                <datalist id="citySuggestions"><option value="Chennai"><option value="Pondicherry"><option value="Vellore"><option value="Bangalore"><option value="Madurai"><option value="Coimbatore"><option value="Trichy"><option value="Salem"><option value="Tirupati"><option value="Cuddalore"><option value="Villupuram"></datalist>
+              </label>
+            </div>
+
+            <div class="stops-area">
+              <button class="add-stop" id="addStop" type="button">＋ Add an intermediate stop</button>
+              <div class="stops-list" id="stopsList"></div>
+              <small>Include up to 10 stops along your journey.</small>
+            </div>
+
+            <div class="form-row three">
+              <label class="field"><span class="field-label">TRAVEL DATE <b>*</b></span><span class="input-wrap"><span class="pin">▦</span><input id="travelDate" name="travelDate" type="date" required></span></label>
+              <label class="field"><span class="field-label">PICK-UP TIME <b>*</b></span><span class="input-wrap"><span class="pin">◷</span><input id="travelTime" name="travelTime" type="time" value="09:00" required></span></label>
+              <label class="field"><span class="field-label">DISTANCE (KM)</span><span class="input-wrap"><span class="pin">↔</span><input id="distanceKm" name="distanceKm" type="number" min="1" step="1" placeholder="Enter km"></span></label>
+            </div>
+            <small class="field-note" id="distanceNote">For selected popular routes, an approximate distance can be filled in. Please verify it before booking.</small>
+
+            <div class="form-row two">
+              <label class="field"><span class="field-label">YOUR NAME <b>*</b></span><span class="input-wrap"><span class="pin">♙</span><input id="customerName" name="customerName" type="text" placeholder="Enter your name" required></span></label>
+              <label class="field"><span class="field-label">MOBILE NUMBER <b>*</b></span><span class="input-wrap"><span class="pin">+91</span><input id="customerPhone" name="customerPhone" type="tel" inputmode="tel" pattern="[0-9 +()-]{10,16}" placeholder="10-digit mobile number" required></span></label>
+            </div>
+            <div class="form-row two">
+              <label class="field"><span class="field-label">EMAIL <small>(OPTIONAL)</small></span><span class="input-wrap"><span class="pin">✉</span><input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com"></span></label>
+              <label class="field"><span class="field-label">PASSENGERS</span><span class="input-wrap"><span class="pin">♧</span><select id="passengers" name="passengers"><option>1 passenger</option><option>2 passengers</option><option selected>3 passengers</option><option>4 passengers</option><option>5 passengers</option><option>6 passengers</option><option>7 passengers</option></select></span></label>
+            </div>
+
+            <div class="vehicle-heading"><span class="field-label">CHOOSE YOUR VEHICLE</span><small>Pick the space you need</small></div>
+            <div class="vehicle-options" id="vehicleOptions">
+              <label class="vehicle-option selected"><input type="radio" name="vehicle" value="Sedan" checked><span class="car-mini">🚘</span><span><b>Sedan</b><small>Up to 4</small><strong data-rate="sedan">₹15/km</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="SUV"><span class="car-mini">🚙</span><span><b>SUV</b><small>Up to 6</small><strong data-rate="suv">₹20/km</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="Innova"><span class="car-mini">🚐</span><span><b>Innova</b><small>Up to 7</small><strong data-rate="innova">₹21/km</strong></span><i></i></label>
+              <label class="vehicle-option"><input type="radio" name="vehicle" value="Crysta"><span class="car-mini">🚐</span><span><b>Crysta</b><small>Premium</small><strong data-rate="crysta">₹24/km</strong></span><i></i></label>
+            </div>
+
+            <div class="fare-box">
+              <div><span class="fare-caption">ESTIMATED BASE FARE</span><strong id="fareAmount">Add route details</strong><small id="fareNote">Enter a destination and distance to calculate.</small></div>
+              <span class="fare-mark">₹</span>
+            </div>
+            <p class="disclaimer">Indicative estimate only. Final fare, tolls, parking, permits and applicable taxes are confirmed by the cab operator.</p>
+            <button class="submit-button" type="submit">Request booking on WhatsApp <span>↗</span></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="privacy-note">No payment is collected on this page. Your enquiry is not a confirmed reservation.</p>
+          </form>
+        </section>
+      </div>
+      <div class="hero-bottom"></div>
+    </section>
+
+    <section class="trust-strip"><div class="container trust-items">
+      <div><span>↗</span><p><b>One-way options</b><small>Choose your trip type</small></p></div>
+      <div><span>₹</span><p><b>Fare estimate</b><small>See an indicative base fare</small></p></div>
+      <div><span>◇</span><p><b>Vehicle choices</b><small>Pick the right space</small></p></div>
+      <div><span>☏</span><p><b>Easy enquiry</b><small>Send trip details directly</small></p></div>
+    </div></section>
+
+    <section class="section" id="services"><div class="container">
+      <div class="section-heading"><div><span class="section-label">TRAVEL YOUR WAY</span><h2>Rides for every<br><em>kind of journey.</em></h2></div><p>Whether it is a quick airport transfer or a longer outstation trip, share your plan and choose a cab that works for you.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><span class="service-icon">↗</span><h3>One-way drop taxi</h3><p>Plan a one-way journey without arranging a return trip.</p><a href="#booking" data-set-trip="one-way">Book one way <b>→</b></a></article>
+        <article class="service-card"><span class="service-icon">⇄</span><h3>Round trip</h3><p>Arrange your onward and return journey together.</p><a href="#booking" data-set-trip="round-trip">Plan round trip <b>→</b></a></article>
+        <article class="service-card"><span class="service-icon">✈</span><h3>Airport transfer</h3><p>Schedule a pickup or drop for your airport travel.</p><a href="#booking" data-set-trip="airport">Airport cab <b>→</b></a></article>
+        <article class="service-card"><span class="service-icon">◷</span><h3>Hourly rental</h3><p>Request a cab for local travel and multiple stops.</p><a href="#booking" data-set-trip="hourly">Request rental <b>→</b></a></article>
+      </div>
+    </div></section>
+
+    <section class="routes-section section" id="routes"><div class="container">
+      <div class="section-heading"><div><span class="section-label">POPULAR DESTINATIONS</span><h2>Where will you<br><em>go next?</em></h2></div><p>Start with a frequently requested route from Tiruvannamalai. Select a destination to fill the booking form.</p></div>
+      <div class="route-cards">
+        <button class="route-card" type="button" data-route="Chennai" data-distance="200"><span>01 / CITY RIDE</span><b>Tiruvannamalai <i>→</i> Chennai</b><small>Approx. 200 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Pondicherry" data-distance="110"><span>02 / COASTAL RIDE</span><b>Tiruvannamalai <i>→</i> Pondicherry</b><small>Approx. 110 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Bangalore" data-distance="210"><span>03 / OUTSTATION</span><b>Tiruvannamalai <i>→</i> Bangalore</b><small>Approx. 210 km</small><strong>Choose route ↗</strong></button>
+        <button class="route-card" type="button" data-route="Vellore" data-distance="85"><span>04 / CITY RIDE</span><b>Tiruvannamalai <i>→</i> Vellore</b><small>Approx. 85 km</small><strong>Choose route ↗</strong></button>
+      </div>
+      <p class="route-disclaimer">Route distances are sample estimates and may vary by pickup point, drop point and selected road.</p>
+    </div></section>
+
+    <section class="section fleet-section" id="fleet"><div class="container">
+      <div class="section-heading"><div><span class="section-label">CHOOSE YOUR COMFORT</span><h2>A cab for every<br><em>kind of group.</em></h2></div><p>Compare the sample vehicle options below. Actual vehicle model and availability must be confirmed with the operator.</p></div>
+      <div class="fleet-grid">
+        <article class="fleet-card"><div class="fleet-art">🚘<span>COMFORT</span></div><div class="fleet-body"><div><h3>Sedan</h3><b data-rate="sedan">₹15/km</b></div><p>Swift Dzire, Etios or similar</p><small>Up to 4 passengers · AC</small><button type="button" data-choose-vehicle="Sedan">Choose Sedan →</button></div></article>
+        <article class="fleet-card"><div class="fleet-art">🚙<span>SPACIOUS</span></div><div class="fleet-body"><div><h3>SUV</h3><b data-rate="suv">₹20/km</b></div><p>Ertiga, Carens or similar</p><small>Up to 6 passengers · AC</small><button type="button" data-choose-vehicle="SUV">Choose SUV →</button></div></article>
+        <article class="fleet-card"><div class="fleet-art">🚐<span>FAMILY FAVOURITE</span></div><div class="fleet-body"><div><h3>Innova</h3><b data-rate="innova">₹21/km</b></div><p>Toyota Innova or similar</p><small>Up to 7 passengers · AC</small><button type="button" data-choose-vehicle="Innova">Choose Innova →</button></div></article>
+        <article class="fleet-card"><div class="fleet-art">🚐<span>PREMIUM</span></div><div class="fleet-body"><div><h3>Innova Crysta</h3><b data-rate="crysta">₹24/km</b></div><p>Toyota Innova Crysta or similar</p><small>Up to 7 passengers · AC</small><button type="button" data-choose-vehicle="Crysta">Choose Crysta →</button></div></article>
+      </div>
+      <p class="route-disclaimer">Rates and vehicle descriptions are illustrative starter values. Confirm the actual rate card before accepting customer enquiries.</p>
+    </div></section>
+
+    <section class="steps-section section"><div class="container steps-layout">
+      <div><span class="section-label">A SIMPLE WAY TO BOOK</span><h2>Three steps.<br><em>One smooth ride.</em></h2><p class="section-intro">Share your trip details and preferred cab. The operator can review your enquiry and confirm availability and final pricing with you.</p><a class="text-link" href="#booking">Start your booking ↗</a></div>
+      <div class="steps-list">
+        <article><span>01</span><div><h3>Enter your route</h3><p>Add your pickup, destination, date and time. Include any stops along the way.</p></div></article>
+        <article><span>02</span><div><h3>Choose your vehicle</h3><p>Select a sedan, SUV or premium option to suit your group.</p></div></article>
+        <article><span>03</span><div><h3>Send your request</h3><p>Share the booking summary on WhatsApp and confirm directly with the operator.</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="faq-section section" id="faqs"><div class="container faq-layout">
+      <div><span class="section-label">GOOD TO KNOW</span><h2>Questions?<br><em>We've got you.</em></h2><p class="section-intro">A few details to help you plan your cab journey.</p></div>
+      <div class="faq-list">
+        <details open><summary>How do I request a one-way drop taxi?<span>＋</span></summary><p>Choose One way in the booking form, enter your pickup and drop locations, select a date and cab, then send the trip summary through WhatsApp.</p></details>
+        <details><summary>Is the fare shown the final amount?<span>＋</span></summary><p>No. The website displays an indicative base estimate using the entered distance and sample per-kilometre rates. Confirm the final quote, tolls, parking, permits and applicable taxes with the operator.</p></details>
+        <details><summary>Can I add stops during my journey?<span>＋</span></summary><p>Yes. Use Add an intermediate stop in the booking form. You can add up to ten stops and include them in your booking enquiry.</p></details>
+        <details><summary>Does sending the form confirm my booking?<span>＋</span></summary><p>No. The form prepares a WhatsApp enquiry. The operator must confirm cab availability, pickup details and final pricing.</p></details>
+        <details><summary>Can I request an airport transfer or hourly rental?<span>＋</span></summary><p>Yes. Choose Airport or Hourly in the trip-type selector. Hourly rentals require a custom quote from the operator.</p></details>
+      </div>
+    </div></section>
+
+    <section class="last-call"><div class="container last-call-inner"><div><span class="section-label">YOUR NEXT JOURNEY STARTS HERE</span><h2>Ready when<br><em>you are.</em></h2></div><div><p>Tell us where you want to go. Choose your cab and send a booking enquiry in a few simple steps.</p><a href="#booking">Book your cab ↗</a></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-main">
+    <div class="footer-brand"><a class="brand" href="#home"><span class="brand-icon"><svg viewBox="0 0 48 48"><path d="M8 28 12 17a5 5 0 0 1 4.7-3.3h14.6A5 5 0 0 1 36 17l4 11v9a2 2 0 0 1-2 2h-3v-4H13v4h-3a2 2 0 0 1-2-2v-9Z"/><path d="m14 25 2.5-7h15l2.5 7Z" class="glass"/><circle cx="16.5" cy="30" r="2.2"/><circle cx="31.5" cy="30" r="2.2"/></svg></span><span class="brand-text"><strong data-brand-name>GoRoute Cabs</strong><small>OUTSTATION · DROP TAXI</small></span></a><p>Comfortable cab journeys for outstation travel, airport transfers and local trips.</p><small>Based in <b data-base-city>Tiruvannamalai</b> · Serving South India</small></div>
+    <div><h3>Explore</h3><a href="#booking">Book a cab</a><a href="#services">Our services</a><a href="#routes">Popular routes</a><a href="#fleet">Our fleet</a></div>
+    <div><h3>Travel options</h3><a href="#booking" data-set-trip="one-way">One-way drop</a><a href="#booking" data-set-trip="round-trip">Round trip</a><a href="#booking" data-set-trip="airport">Airport transfer</a><a href="#booking" data-set-trip="hourly">Hourly rental</a></div>
+    <div><h3>Get in touch</h3><p id="contactPlaceholder">Add your business phone, email and WhatsApp number in site-config.js before publishing.</p><a id="footerPhone" href="#" hidden></a><a id="footerEmail" href="#" hidden></a><a class="footer-book" href="#booking">Send a booking enquiry ↗</a></div>
+  </div><div class="container footer-bottom"><span>© <span id="currentYear"></span> <span data-brand-name>GoRoute Cabs</span>. All rights reserved.</span><span>Booking enquiries are subject to operator confirmation.</span></div></footer>
+</body>
+</html>
