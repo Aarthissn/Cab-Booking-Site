@@ -119,12 +119,12 @@
   function updateVehiclePrices() {
     const hourly = trip === "hourly";
     const roundTrip = trip === "round-trip";
-    $("[data-rate]").forEach((el) => {
+    document.querySelectorAll("[data-rate]").forEach((el) => {
       const key = el.dataset.rate;
       const vehicle = { sedan: "Sedan", suv: "SUV", innova: "Innova", crysta: "Crysta" }[key];
       if (vehicle) el.textContent = money.format(ratePerKm(vehicle)) + "/KM";
     });
-    $("[data-vehicle-price]").forEach((el) => {
+    document.querySelectorAll("[data-vehicle-price]").forEach((el) => {
       const name = el.dataset.vehiclePrice;
       el.textContent = hourly ? money.format(perHour[name]) + "/HR" : money.format(ratePerKm(name)) + "/KM";
     });
