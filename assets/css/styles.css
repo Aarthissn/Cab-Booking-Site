@@ -172,3 +172,212 @@ body.fare-review-active #home{display:none}
  .review-policy-note{font-size:9px}
  .review-terms{font-size:10px}
 }
+
+
+/* ─────────────────────────────────────────────────────────
+   CLASSIC PREMIUM THEME
+   Midnight navy · warm ivory · muted teal · champagne gold
+   ───────────────────────────────────────────────────────── */
+:root{
+  --ink:#1d2a38;
+  --deep:#13283a;
+  --green:#e3c58b;
+  --green-dark:#245765;
+  --muted:#74808a;
+  --line:#e6e1d8;
+  --soft:#f6f3ed;
+  --white:#fffdf9;
+  --shadow:0 24px 65px rgba(18,37,53,.14);
+}
+body{background:#fbf9f5;color:var(--ink)}
+.topline{background:#0c1d2b;color:#d4d9dc}
+.topline b{color:#c6a96d}
+.live-dot,.booking-chip i{background:#c4a46b}
+.header{background:#fffdf9;border-bottom-color:#eae5dc}
+.brand-icon{background:#ddc18a}
+.brand-icon svg{fill:#142b3a}
+.brand-icon .glass{fill:#f7eedb}
+.brand-text small{color:#87919a}
+.nav-links{color:#566473}
+.nav-links>a:hover{color:#a17b3f}
+.nav-button{background:#245765}
+.nav-button span{color:#ecd5a6}
+.menu-toggle{background:#f1ece3}
+.menu-toggle span{background:#245765}
+
+.hero{
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(61,111,121,.28),transparent 38%),
+    radial-gradient(ellipse at 88% 80%,rgba(194,157,94,.10),transparent 32%),
+    #13283a;
+}
+.hero-grid{opacity:.11;background-image:linear-gradient(rgba(228,218,198,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(228,218,198,.16) 1px,transparent 1px)}
+.hero:before{border-color:rgba(227,197,139,.18);box-shadow:0 0 0 70px rgba(227,197,139,.025),0 0 0 140px rgba(227,197,139,.02)}
+.eyebrow,.section-label{color:#c7ad7b}
+.eyebrow{color:#e6d5b4}
+.eyebrow i{background:#d8b978}
+h1 em,h2 em{color:#e3c58b}
+.hero-description{color:#c4cdd2}
+.hero-checks{color:#e7e9e7}
+.hero-checks span{background:rgba(227,197,139,.14);color:#e3c58b}
+.hero-note{border-top-color:rgba(226,215,196,.16)}
+.spark{border-color:rgba(227,197,139,.45);color:#e3c58b}
+.hero-note small{color:#aebac1}
+.hero-bottom{background:#fbf9f5}
+
+.booking-card{background:#fffdf9;color:#1d2a38;border:1px solid #ebe5da;box-shadow:0 25px 65px rgba(10,31,47,.2)}
+.booking-head h2{color:#1c3040}
+.booking-chip{background:#f3eddf;color:#716044}
+.booking-chip i{background:#b68d50}
+.trip-tabs{background:#f0eee8}
+.trip-tab{color:#6c747c}
+.trip-tab.active,.trip-tabs-primary .trip-tab.active{background:#245765;color:#fff;box-shadow:0 5px 13px rgba(25,72,85,.2);outline-color:#ddc18a}
+.trip-tabs-secondary{background:#f2f0e9}
+.trip-tabs-secondary .sub-tab{color:#65717a}
+.trip-tabs-secondary .sub-tab.active{background:#fffdf9;color:#245765;border-color:#8caeb0}
+.field-label{color:#566775}
+.field-label b{color:#ba7956}
+.input-wrap{border-color:#dedfd9;background:#fff}
+.input-wrap:focus-within{border-color:#6c9da0;box-shadow:0 0 0 3px rgba(83,143,148,.13)}
+.input-wrap input,.input-wrap select{color:#243746}
+.input-wrap input::placeholder{color:#9ca5a9}
+.pin{color:#87939a}
+.pickup-pin{color:#438d78}
+.drop-pin{color:#bd8058}
+.swap-locations{border-color:#4c8588;color:#245765;background:#fffdf9}
+.add-stop{color:#316f72}
+.stops-area>small,.field-note{color:#879197}
+.booking-stops{border-color:#c9d8d3;background:#f8faf7}
+.stops-toolbar>span{color:#647a78}
+.stops-toolbar .add-stop{background:#245765;color:#fff}
+.round-trip-info{background:#edf4f0;border-color:#d4e4dc;color:#294c47}
+.round-trip-info span{color:#6a817c}
+.duration-option{border-color:#b9d2cc;color:#356c70;background:#fffdf9}
+.duration-option.active{border-color:#245765;background:#edf4f1;box-shadow:inset 0 0 0 1px #245765}
+.vehicle-option{border-color:#e3ded4;background:#fffdf9}
+.vehicle-option.selected{border-color:#719b98;background:#f1f6f3}
+.vehicle-option small{color:#89949a}
+.vehicle-option strong{color:#39777a}
+.vehicle-option.selected>i{border-color:#4e8988}
+.vehicle-heading small{color:#8a9499}
+.submit-button{background:#245765;color:#fff}
+.submit-button:hover{background:#173f4d}
+.submit-button span{color:#ecd5a6}
+.form-status{color:#39776b}
+.privacy-note{color:#929a9d}
+
+.trust-strip{background:#fffdf9;border-bottom-color:#e9e4da}
+.trust-items>div>span,.service-icon{background:#f0ebdf;color:#886f45}
+.trust-items b{color:#243746}
+.trust-items small{color:#879198}
+.section-heading h2 em,.steps-layout h2 em,.faq-layout h2 em{color:#4a8585}
+.section-heading>p{color:#74808a}
+.service-card{background:#fffdf9;border-color:#e9e3d9}
+.service-card:hover{box-shadow:0 13px 35px rgba(24,45,59,.09)}
+.service-card p{color:#7d8990}
+.service-card a{border-top-color:#eee8de;color:#346e72}
+.routes-section{background:#f2efe8}
+.route-card{background:#fffdf9;border-color:#e4ded3}
+.route-card:hover{border-color:#8eaaa5}
+.route-card>span{color:#958367}
+.route-card>b i{color:#b49158}
+.route-card small{color:#818c91}
+.route-card strong{color:#347579}
+.route-disclaimer{color:#8c9699}
+.fleet-card{background:#fffdf9;border-color:#e7e1d7}
+.fleet-art{background:linear-gradient(145deg,#f1eee6,#e6ede8)}
+.fleet-art span{color:#8b7956}
+.fleet-body>div>b{color:#477d7a}
+.fleet-body p,.fleet-body>small{color:#818c91}
+.fleet-body button{background:#edf3ef;color:#2b6667}
+.fleet-body button:hover{background:#dfeae4}
+
+.steps-section{
+  background:
+    radial-gradient(ellipse at 88% 14%,rgba(75,127,133,.2),transparent 40%),
+    #13283a;
+}
+.steps-layout h2 em,.last-call h2 em{color:#e3c58b}
+.section-intro,.steps-list p{color:#bbc6cc}
+.steps-list article{border-bottom-color:rgba(228,218,198,.15)}
+.steps-list article>span,.text-link{color:#e3c58b}
+.faq-section{background:#fbf9f5}
+.faq-layout h2 em{color:#4a8585}
+.faq-list details{border-bottom-color:#e7e1d8}
+.faq-list summary{color:#253746}
+.faq-list summary span{color:#b18c54}
+.faq-list p{color:#78858c}
+.last-call{
+  background:linear-gradient(110deg,#1c4657,#285f68);
+  color:#fffdf9;
+}
+.last-call .section-label{color:#e3c58b}
+.last-call p{color:#d0dcdd}
+.last-call a{background:#e3c58b;color:#213746}
+.footer{background:#0d1e2c;color:#f6f2e9}
+.footer .brand-icon{background:#ddc18a}
+.footer-brand>p,.footer-main>div>p,.footer-main>div>a:not(.brand){color:#aab8be}
+.footer-brand>small{color:#9cabb2}
+.footer-brand>small b{color:#e3c58b}
+.footer-main h3{color:#f4ead7}
+.footer-book{background:rgba(227,197,139,.15);color:#f0d9a9!important}
+.footer-bottom{border-top-color:rgba(231,221,204,.14);color:#93a3aa}
+
+/* Premium fare-review panel: navy, soft teal and champagne accents */
+.fare-review-section{background:#f1eee7}
+.fare-review-shell{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(67,120,130,.2),transparent 38%),
+    #122b3b;
+  color:#f2f5f3;border-color:#426d74;
+  box-shadow:0 20px 58px rgba(17,39,54,.19)
+}
+.fare-review-topline{background:linear-gradient(90deg,#b99357,#e6d1a4,#4e8584,#b99357)}
+.fare-review-heading{border-bottom-color:rgba(216,197,157,.19)}
+.fare-review-heading h2{color:#e6c98d}
+.review-back-top{border-color:rgba(218,205,177,.3);color:#e8e5dd}
+.review-vehicle{border-color:#385f6b;background:#0e2635;color:#e4ecec}
+.review-vehicle.selected{border-color:#6db2aa;background:#1c4b55;box-shadow:0 0 0 2px rgba(227,197,139,.1),0 8px 20px rgba(0,0,0,.15)}
+.review-vehicle strong{color:#9bd4c8}
+.review-tax-options{background:#0c2230;border-color:#365b66}
+.review-switch-card{border-color:#385f68;background:#112f3b}
+.review-switch-card b{color:#f3f1e9}
+.review-switch-card small{color:#a7d5c9}
+.review-switch-card:nth-child(2) small{color:#b9cbd5}
+.switch-track{background:#536875;border-color:#84959a}
+.switch-control input:checked+.switch-track{background:#4a9b91;border-color:#86c9b9}
+.review-route-card{background:#0d2533;border-color:#3c6570}
+.review-route-line:not(:last-of-type):after{border-left-color:#547e7e}
+.pickup-marker{background:#61b78c}
+.stop-marker{background:#d9b66d}
+.drop-marker{background:#d47b70}
+.review-route-line small{color:#8dc9bd}
+.review-route-line strong{color:#f4f1e9}
+.review-trip-meta{border-top-color:rgba(221,208,180,.15);color:#b9cbc9}
+.review-accordion{border-color:#385f68;background:#0e2936}
+.review-accordion summary{color:#8cc4a0}
+.review-accordion summary span{color:#dfc58e}
+.review-accordion li{color:#dce6e4}
+.review-accordion li:before{color:#85c9a5}
+.review-accordion.exclusions summary{color:#d99a70}
+.review-accordion.exclusions li:before{color:#d99a70}
+.review-policy-note{background:rgba(6,24,34,.65);color:#bdceca}
+.review-terms{color:#e7ece8}
+.accept-terms input{accent-color:#6bb39b}
+.policy-link{color:#e6c98d}
+.terms-error{color:#f0a99c}
+.policy-details{border-color:rgba(214,197,158,.2);background:rgba(7,27,39,.58)}
+.policy-details summary{color:#d7c398}
+.policy-details p{color:#c5d4d0}
+.review-footer{background:#0d2533;border-top-color:#385f68}
+.review-total small{color:#a6cbc0}
+.review-total strong{color:#e6c98d}
+.review-total span{color:#afc3c2}
+.review-back-button{border-color:#6b8988;color:#f1f2ec}
+.confirm-booking-button{border-color:#8fc8b9;background:#367e78;color:#fff;box-shadow:0 6px 16px rgba(33,104,99,.2)}
+.confirm-booking-button:hover{background:#286b67}
+.confirm-booking-button span{color:#efdbb1}
+
+@media(max-width:720px){
+  .fare-review-section{background:#f1eee7}
+}
