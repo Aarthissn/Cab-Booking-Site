@@ -19,6 +19,12 @@
     Innova: Number(config.ratesPerKm?.innova ?? 21),
     Crysta: Number(config.ratesPerKm?.crysta ?? 24)
   };
+  const roundTripPerKm = {
+    Sedan: Number(config.ratesPerKmRoundTrip?.sedan ?? 13),
+    SUV: Number(config.ratesPerKmRoundTrip?.suv ?? 18),
+    Innova: Number(config.ratesPerKmRoundTrip?.innova ?? 19),
+    Crysta: Number(config.ratesPerKmRoundTrip?.crysta ?? 22)
+  };
   const perHour = {
     Sedan: Number(config.ratesPerHour?.sedan ?? 300),
     SUV: Number(config.ratesPerHour?.suv ?? 400),
@@ -107,18 +113,22 @@
       $("#roundEndDate").value = $("#roundStartDate").value;
     }
   }
+  function ratePerKm(vehicle) {
+    return trip === "round-trip" ? roundTripPerKm[vehicle] : perKm[vehicle];
+  }
   function updateVehiclePrices() {
     const hourly = trip === "hourly";
-    $$("[data-rate]").forEach((el) => {
+    const roundTrip = trip === "round-trip";
+    $("[data-rate]").forEach((el) => {
       const key = el.dataset.rate;
       const vehicle = { sedan: "Sedan", suv: "SUV", innova: "Innova", crysta: "Crysta" }[key];
-      if (vehicle) el.textContent = money.format(perKm[vehicle]) + "/KM";
+      if (vehicle) el.textContent = money.format(ratePerKm(vehicle)) + "/KM";
     });
-    $$("[data-vehicle-price]").forEach((el) => {
+    $("[data-vehicle-price]").forEach((el) => {
       const name = el.dataset.vehiclePrice;
-      el.textContent = hourly ? money.format(perHour[name]) + "/HR" : money.format(perKm[name]) + "/KM";
+      el.textContent = hourly ? money.format(perHour[name]) + "/HR" : money.format(ratePerKm(name)) + "/KM";
     });
-    $("#vehicleRateHint").textContent = hourly ? "Hourly rental rates" : "Outstation rates";
+    $("#vehicleRateHint").textContent = hourly ? "Hourly rental rates" : roundTrip ? "Round-trip rates" : "One-way rates";
     $("#distanceDetails").hidden = hourly;
   }
   function fareForVehicle(vehicle) {
@@ -127,9 +137,9 @@
     if (!Number.isFinite(km) || km <= 0) return null;
     if (trip === "round-trip") {
       const minKm = roundTripDays() * minimumKmPerDay;
-      return Math.max(minKm, km * 2) * perKm[vehicle];
+      return Math.max(minKm, km * 2) * ratePerKm(vehicle);
     }
-    return km * perKm[vehicle];
+    return km * ratePerKm(vehicle);
   }
   function updateReviewFare() {
     const baseFare = fareForVehicle(selectedReviewVehicle);
