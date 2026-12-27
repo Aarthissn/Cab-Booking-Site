@@ -1,62 +1,51 @@
 # RAJ HOLIDAY TRAVELS — Bangalore Cab Booking Website
 
-A responsive cab-booking website using plain HTML, CSS and JavaScript. The booking experience has Bangalore as the default pickup city and the booking tabs change the form based on the trip type.
+A responsive HTML, CSS and JavaScript cab booking website with a two-step booking flow: enter trip details, then review vehicle fares and confirm the enquiry through WhatsApp.
 
 ## Website files
 
-- `index.html` — site structure and booking form
-- `assets/css/styles.css` — responsive design
-- `assets/js/site-config.js` — business name, contact details, base city and sample rates
-- `assets/js/app.js` — trip tabs, conditional fields, fare estimates and WhatsApp enquiry
-- `.nojekyll` — static GitHub Pages support
+- \`index.html\` — site structure, booking form and fare review screen
+- \`assets/css/styles.css\` — responsive design and dark-green fare summary screen
+- \`assets/js/site-config.js\` — business name, contact details, base city and sample rates
+- \`assets/js/app.js\` — trip tabs, fare estimates, review step, optional 5% GST and WhatsApp enquiry
+- \`.nojekyll\` — static GitHub Pages support
 
-## Booking form behaviour
+## Booking flow
 
-### One-way
-- One-way subtypes: Outstation, Airport and Multi City.
-- Default pickup: Bangalore.
-- Start date and pickup time.
-- Approximate distance and per-kilometre vehicle fare.
-- Multi City supports intermediate stops.
+1. Enter pickup, destination, date/time and passenger details.
+2. Click **CHECK FARE NOW** to open the fare summary screen.
+3. Compare Sedan, SUV, Innova and Crysta estimates and choose a vehicle.
+4. Choose whether the quote should request toll/state tax as inclusive and whether to add the optional 5% GST line.
+5. Review inclusions/exclusions, accept the terms and refund policy, then choose **CONFIRM BOOKING** to prepare a WhatsApp request.
+6. Use **BACK** to return to the form without losing the entered trip details.
 
-### Round trip
-- Pickup and destination, optional stops, start date, end date, pickup time and drop time.
-- Minimum included distance defaults to 250 km per day.
-- Indicative fare uses the greater of the entered round-trip distance or the minimum included kilometres.
+## Trip types
 
-### Hourly
-- Pickup location, date, pickup time and a duration of 5, 8, 10 or 12 hours.
-- Sample hourly rates: Sedan ₹300/hour, SUV ₹400/hour, Innova ₹450/hour and Crysta ₹600/hour.
+- **One-way:** Outstation, Airport and Multi City modes.
+- **Round trip:** start/end dates, pickup/drop times, optional stops and minimum distance per day.
+- **Hourly:** date, pickup time and 5, 8, 10 or 12-hour rental package.
 
-### Tolls and taxes
-The Incl./Excl. toggle records the customer's preference in the WhatsApp enquiry. It does not apply a tax or toll calculation. Confirm the actual inclusions and final quote with the operator.
+## Business configuration
 
-## Update the business configuration
+Edit \`assets/js/site-config.js\`:
 
-Edit `assets/js/site-config.js` before publishing:
+- \`brandName\`, \`baseCity\`, \`phone\`, \`whatsappNumber\`, \`email\`
+- \`ratesPerKm\` — outstation and round-trip starter rates
+- \`ratesPerHour\` — hourly package rates
+- \`roundTripMinimumKmPerDay\` — minimum billed distance per day
+- \`gstRate\` — optional GST line shown on the estimate
 
-- `brandName` — displayed business name
-- `baseCity` — default pickup city (currently Bangalore)
-- `phone` — public contact number
-- `whatsappNumber` — digits only, including country code (India example: `919876543210`)
-- `email` — public business email
-- `ratesPerKm` — actual per-kilometre rates for outstation and round trips
-- `ratesPerHour` — actual hourly rental rates
-- `roundTripMinimumKmPerDay` — your round-trip minimum included kilometres per day
+The current fare values and route distances are sample estimates. Verify your actual rates, route distances, minimum billing, taxes, toll policy, inclusions and cancellation terms before accepting customers. The toll/state-tax switch records the quote preference; it does not calculate toll amounts. The 5% GST option is a display/calculation setting and should only be used where it is applicable to your service and invoice.
 
-The Bangalore route distances and all starter rates are indicative sample values. Verify distances, rate card, minimum billing, and toll/tax treatment before accepting bookings.
+## Important limitations
 
-## Booking and payment limitations
-
-Submitting the form opens WhatsApp with the booking details. This is an enquiry only; it does not confirm a reservation. There is no booking database, customer login, online payment, driver tracking or admin dashboard in this static starter website.
+Confirm Booking opens WhatsApp with the trip and fare details. It does not charge a customer or confirm a reservation automatically. This static site has no booking database, payment gateway, driver tracking or admin dashboard. The policy text is a starter template and must be reviewed against your actual business terms.
 
 ## Publish with GitHub Pages
 
 1. Open [repository settings](https://github.com/Aarthissn/Cab-Booking-Site/settings/pages).
 2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`.
+3. Select branch \`main\` and folder \`/(root)\`.
 4. Click **Save** and wait for the Pages deployment to complete.
 
 Expected website URL: https://aarthissn.github.io/Cab-Booking-Site/
-
-GitHub Pages automatically rebuilds the site after commits to the configured branch.
