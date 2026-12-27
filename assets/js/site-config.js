@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   baseCity: "Bangalore",
   phone: "+91 9941412388",
   whatsappNumber: "9941412388",
-  email: "aarthiramesh64@gmail.com",
+  email: "dhivakarmohan54@gmail.com",
   ratesPerKm: {
     sedan: 15,
     suv: 20,
