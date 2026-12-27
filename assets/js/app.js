@@ -138,8 +138,6 @@
     $("#reviewGrandTotal").textContent = total === null ? "Quote required" : money.format(total);
     $("#reviewFareBreakdown").textContent = total === null ? "Please enter the route distance before checking fare." :
       (addGst ? "Includes " + gstRate + "% GST (" + money.format(gst) + ")" : "GST not added");
-    const gstLine = $("#reviewGstLine");
-    if (gstLine) gstLine.textContent = addGst ? "GST (" + gstRate + "%): " + money.format(gst) : "";
   }
   function updateFareCards() {
     $$("[data-review-vehicle]").forEach((button) => {
@@ -407,7 +405,6 @@
     updateFareCards();
     fareReview.hidden = false;
     document.body.classList.add("fare-review-active");
-    $("#reviewTermsError");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function closeFareReview() {
