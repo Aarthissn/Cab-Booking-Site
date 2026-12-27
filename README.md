@@ -1,41 +1,62 @@
-# GoRoute Cabs — Cab Booking Website
+# RAJ HOLIDAY TRAVELS — Bangalore Cab Booking Website
 
-A responsive cab-booking landing page inspired by the layout and customer journey of the supplied Southern Drop Taxi reference. Built with plain HTML, CSS and JavaScript; no build tools or paid hosting are required.
+A responsive cab-booking website using plain HTML, CSS and JavaScript. The booking experience has Bangalore as the default pickup city and the booking tabs change the form based on the trip type.
 
-## Repository structure
+## Website files
 
-- index.html — page structure and content
-- assets/css/styles.css — responsive design and layout
-- assets/js/site-config.js — editable business identity, contact details and sample rates
-- assets/js/app.js — trip selector, fare estimate, route shortcuts, vehicle selection and WhatsApp enquiry
+- `index.html` — site structure and booking form
+- `assets/css/styles.css` — responsive design
+- `assets/js/site-config.js` — business name, contact details, base city and sample rates
+- `assets/js/app.js` — trip tabs, conditional fields, fare estimates and WhatsApp enquiry
+- `.nojekyll` — static GitHub Pages support
 
-## Before publishing
+## Booking form behaviour
 
-Edit assets/js/site-config.js and replace the example settings with your real business information:
+### One-way
+- One-way subtypes: Outstation, Airport and Multi City.
+- Default pickup: Bangalore.
+- Start date and pickup time.
+- Approximate distance and per-kilometre vehicle fare.
+- Multi City supports intermediate stops.
 
-- brandName — your cab service name
-- baseCity — your starting city
-- phone — public business phone number
-- whatsappNumber — country code and mobile digits only, such as 919876543210
-- email — business email address
-- ratesPerKm — your actual vehicle rates
+### Round trip
+- Pickup and destination, optional stops, start date, end date, pickup time and drop time.
+- Minimum included distance defaults to 250 km per day.
+- Indicative fare uses the greater of the entered round-trip distance or the minimum included kilometres.
 
-The listed route distances and rates are sample values. Verify them before accepting customer enquiries. The website shows an indicative base fare only; it does not calculate tolls, parking, permits, taxes or operator-specific minimum charges.
+### Hourly
+- Pickup location, date, pickup time and a duration of 5, 8, 10 or 12 hours.
+- Sample hourly rates: Sedan ₹300/hour, SUV ₹400/hour, Innova ₹450/hour and Crysta ₹600/hour.
 
-## Booking behaviour and limitations
+### Tolls and taxes
+The Incl./Excl. toggle records the customer's preference in the WhatsApp enquiry. It does not apply a tax or toll calculation. Confirm the actual inclusions and final quote with the operator.
 
-The booking form opens WhatsApp with the customer's trip details. It does not itself confirm a cab reservation. The operator must verify availability and final pricing. This starter website does not include a database, customer account system, online payment gateway, driver tracking or an admin dashboard.
+## Update the business configuration
 
-## Enable GitHub Pages
+Edit `assets/js/site-config.js` before publishing:
 
-1. Open https://github.com/Aarthissn/Cab-Booking-Site.
-2. Choose Settings, then Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select branch main and folder /(root), then click Save.
-5. Wait for the deployment to finish. GitHub will show the published website address in the Pages section.
+- `brandName` — displayed business name
+- `baseCity` — default pickup city (currently Bangalore)
+- `phone` — public contact number
+- `whatsappNumber` — digits only, including country code (India example: `919876543210`)
+- `email` — public business email
+- `ratesPerKm` — actual per-kilometre rates for outstation and round trips
+- `ratesPerHour` — actual hourly rental rates
+- `roundTripMinimumKmPerDay` — your round-trip minimum included kilometres per day
 
-Expected address: https://aarthissn.github.io/Cab-Booking-Site/
+The Bangalore route distances and all starter rates are indicative sample values. Verify distances, rate card, minimum billing, and toll/tax treatment before accepting bookings.
 
-## Update the website
+## Booking and payment limitations
 
-Edit the relevant file in the repository and commit the changes. GitHub Pages will rebuild the static site from the main branch.
+Submitting the form opens WhatsApp with the booking details. This is an enquiry only; it does not confirm a reservation. There is no booking database, customer login, online payment, driver tracking or admin dashboard in this static starter website.
+
+## Publish with GitHub Pages
+
+1. Open [repository settings](https://github.com/Aarthissn/Cab-Booking-Site/settings/pages).
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/(root)`.
+4. Click **Save** and wait for the Pages deployment to complete.
+
+Expected website URL: https://aarthissn.github.io/Cab-Booking-Site/
+
+GitHub Pages automatically rebuilds the site after commits to the configured branch.
