@@ -3,7 +3,7 @@
  * WhatsApp format: country code + mobile number, digits only (example: 919876543210).
  */
 window.SITE_CONFIG = {
-  brandName: "RAJ HoLIDAY TRAVELS",
+  brandName: "RAJ HOLIDAY TRAVELS",
   baseCity: "Bangalore",
   phone: "+91 9941412388",
   whatsappNumber: "9941412388",
