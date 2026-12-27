@@ -109,7 +109,12 @@
   }
   function updateVehiclePrices() {
     const hourly = trip === "hourly";
-    $$("[data-vehicle-price]").forEach((el) => {
+    $("[data-rate]").forEach((el) => {
+      const key = el.dataset.rate;
+      const vehicle = { sedan: "Sedan", suv: "SUV", innova: "Innova", crysta: "Crysta" }[key];
+      if (vehicle) el.textContent = money.format(perKm[vehicle]) + "/KM";
+    });
+    $("[data-vehicle-price]").forEach((el) => {
       const name = el.dataset.vehiclePrice;
       el.textContent = hourly ? money.format(perHour[name]) + "/HR" : money.format(perKm[name]) + "/KM";
     });
@@ -173,6 +178,10 @@
     $("#hourlyDate").required = type === "hourly";
     $("#hourlyTime").required = type === "hourly";
     drop.required = type !== "hourly";
+    $("#destinationLabel").innerHTML = type === "round-trip" ? "DESTINATION <b>*</b>" :
+      (type === "hourly" ? "DROP LOCATION" :
+      (oneWayMode === "airport" ? "AIRPORT / DROP LOCATION <b>*</b>" :
+      oneWayMode === "multi-city" ? "FINAL DESTINATION <b>*</b>" : "DROP LOCATION <b>*</b>"));
     $("#distanceLabel").textContent = type === "round-trip" ? "APPROX. ONE-WAY DISTANCE (KM)" : "APPROX. DISTANCE (KM)";
     updateFare();
   }
