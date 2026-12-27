@@ -8,10 +8,9 @@
   const pickup = $("#pickup");
   const drop = $("#drop");
   const distance = $("#distanceKm");
-  const fareAmount = $("#fareAmount");
-  const fareNote = $("#fareNote");
   const status = $("#formStatus");
   const stopsList = $("#stopsList");
+  const fareReview = $("#fareReview");
   const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
   const perKm = {
@@ -32,14 +31,16 @@
     coimbatore: 360, "coimbatore, tamil nadu": 360,
     hyderabad: 570, "hyderabad, telangana": 570,
     kochi: 550, tirupati: 250, salem: 200, madurai: 435,
-    "pondicherry": 310, "puducherry": 310
+    pondicherry: 310, puducherry: 310
   };
-  const vehicleNames = ["Sedan", "SUV", "Innova", "Crysta"];
   const minimumKmPerDay = Number(config.roundTripMinimumKmPerDay || 250);
+  const gstRate = Number(config.gstRate ?? 5);
   let trip = "one-way";
   let oneWayMode = "outstation";
   let rentalHours = 5;
-  let taxMode = "included";
+  let selectedReviewVehicle = "Sedan";
+  let tollsIncluded = true;
+  let addGst = false;
   let stopCount = 0;
 
   const brand = config.brandName || "GoRoute Cabs";
@@ -77,7 +78,7 @@
   $("#hourlyDate").min = dateLocal();
   $("#hourlyDate").value = dateLocal();
 
-  function selectedVehicle() {
+  function selectedFormVehicle() {
     const checked = $('input[name="vehicle"]:checked');
     return checked ? checked.value : "Sedan";
   }
@@ -93,8 +94,7 @@
     if (!start || !end) return 1;
     const startDate = new Date(start + "T00:00:00");
     const endDate = new Date(end + "T00:00:00");
-    const diff = Math.round((endDate - startDate) / 86400000);
-    return Math.max(1, diff + 1);
+    return Math.max(1, Math.round((endDate - startDate) / 86400000) + 1);
   }
   function updateRoundTripInfo() {
     const days = roundTripDays();
@@ -109,51 +109,54 @@
   }
   function updateVehiclePrices() {
     const hourly = trip === "hourly";
-    $("[data-rate]").forEach((el) => {
+    $$("[data-rate]").forEach((el) => {
       const key = el.dataset.rate;
       const vehicle = { sedan: "Sedan", suv: "SUV", innova: "Innova", crysta: "Crysta" }[key];
       if (vehicle) el.textContent = money.format(perKm[vehicle]) + "/KM";
     });
-    $("[data-vehicle-price]").forEach((el) => {
+    $$("[data-vehicle-price]").forEach((el) => {
       const name = el.dataset.vehiclePrice;
       el.textContent = hourly ? money.format(perHour[name]) + "/HR" : money.format(perKm[name]) + "/KM";
     });
     $("#vehicleRateHint").textContent = hourly ? "Hourly rental rates" : "Outstation rates";
     $("#distanceDetails").hidden = hourly;
-    $("#fareCaption").textContent = hourly ? "ESTIMATED RENTAL FARE" : "ESTIMATED BASE FARE";
+  }
+  function fareForVehicle(vehicle) {
+    if (trip === "hourly") return perHour[vehicle] * rentalHours;
+    const km = Number(distance.value);
+    if (!Number.isFinite(km) || km <= 0) return null;
+    if (trip === "round-trip") {
+      const minKm = roundTripDays() * minimumKmPerDay;
+      return Math.max(minKm, km * 2) * perKm[vehicle];
+    }
+    return km * perKm[vehicle];
+  }
+  function updateReviewFare() {
+    const baseFare = fareForVehicle(selectedReviewVehicle);
+    const gst = baseFare && addGst ? Math.round(baseFare * gstRate / 100) : 0;
+    const total = baseFare === null ? null : baseFare + gst;
+    $("#reviewGrandTotal").textContent = total === null ? "Quote required" : money.format(total);
+    $("#reviewFareBreakdown").textContent = total === null ? "Please enter the route distance before checking fare." :
+      (addGst ? "Includes " + gstRate + "% GST (" + money.format(gst) + ")" : "GST not added");
+    const gstLine = $("#reviewGstLine");
+    if (gstLine) gstLine.textContent = addGst ? "GST (" + gstRate + "%): " + money.format(gst) : "";
+  }
+  function updateFareCards() {
+    $$("[data-review-vehicle]").forEach((button) => {
+      const vehicle = button.dataset.reviewVehicle;
+      const amount = fareForVehicle(vehicle);
+      const price = $("[data-review-price='" + vehicle + "']", button);
+      price.textContent = amount === null ? "Quote required" : money.format(amount);
+      const active = vehicle === selectedReviewVehicle;
+      button.classList.toggle("selected", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    updateReviewFare();
   }
   function updateFare() {
     updateRoundTripInfo();
     updateVehiclePrices();
-    const vehicle = selectedVehicle();
-    let total = null;
-    let note = "";
-    if (trip === "hourly") {
-      total = perHour[vehicle] * rentalHours;
-      note = rentalHours + " hours × " + money.format(perHour[vehicle]) + "/hour · " + vehicle;
-    } else if (trip === "round-trip") {
-      const days = roundTripDays();
-      const minimum = days * minimumKmPerDay;
-      const routeDistance = Number(distance.value);
-      const roundDistance = routeDistance > 0 ? routeDistance * 2 : 0;
-      const billableKm = Math.max(minimum, roundDistance);
-      total = billableKm * perKm[vehicle];
-      note = billableKm + " billable km × " + money.format(perKm[vehicle]) + "/km · " +
-        (roundDistance > minimum ? "route distance estimate" : minimumKmPerDay + " km/day minimum");
-    } else if (Number(distance.value) > 0) {
-      total = Number(distance.value) * perKm[vehicle];
-      note = distance.value + " km × " + money.format(perKm[vehicle]) + "/km";
-    }
-
-    if (total === null || !Number.isFinite(total)) {
-      fareAmount.textContent = "Check fare now";
-      fareNote.textContent = trip === "hourly" ? "Select your vehicle and rental duration." : "Enter distance or choose a popular route.";
-    } else {
-      fareAmount.textContent = money.format(total);
-      fareNote.textContent = note;
-    }
-    const taxLabel = taxMode === "included" ? "Tolls & taxes preference: included" : "Tolls & taxes preference: excluded";
-    $("#fareDisclaimer").textContent = "Indicative estimate only. " + taxLabel + ". Final tolls, taxes and trip fare are confirmed by the operator.";
+    updateFareCards();
   }
 
   function setTrip(type) {
@@ -183,6 +186,7 @@
       (oneWayMode === "airport" ? "AIRPORT / DROP LOCATION <b>*</b>" :
       oneWayMode === "multi-city" ? "FINAL DESTINATION <b>*</b>" : "DROP LOCATION <b>*</b>"));
     $("#distanceLabel").textContent = type === "round-trip" ? "APPROX. ONE-WAY DISTANCE (KM)" : "APPROX. DISTANCE (KM)";
+    selectedReviewVehicle = selectedFormVehicle();
     updateFare();
   }
 
@@ -220,17 +224,16 @@
   function findRouteDistance(destination) {
     const value = destination.trim().toLowerCase();
     if (routes[value]) return routes[value];
-    const city = value.split(",")[0].trim();
-    return routes[city] || null;
+    return routes[value.split(",")[0].trim()] || null;
   }
   function fillRouteDistance() {
     if (trip === "hourly") return;
     const known = findRouteDistance(drop.value);
     if (known) {
       distance.value = known;
-      $("#distanceNote").textContent = "Approximate Bangalore route distance filled in. Verify the road distance for your pickup and drop points.";
+      $("#distanceNote").textContent = "Approximate route distance filled in. Verify the actual road distance before confirming.";
     } else if (!distance.value) {
-      $("#distanceNote").textContent = "Enter the approximate road distance to calculate an indicative fare.";
+      $("#distanceNote").textContent = "Enter the approximate road distance to calculate a fare estimate.";
     }
     updateFare();
   }
@@ -265,8 +268,9 @@
     remove.className = "remove-stop";
     remove.textContent = "×";
     remove.setAttribute("aria-label", "Remove stop");
-    remove.addEventListener("click", () => { row.remove(); stopCount -= 1; });
+    remove.addEventListener("click", () => { row.remove(); stopCount -= 1; updateSummaryRoute(); });
     row.append(input, remove);
+    input.addEventListener("input", updateSummaryRoute);
     stopsList.append(row);
     input.focus();
   });
@@ -283,24 +287,34 @@
     });
   });
 
-  $$(".tax-option").forEach((button) => {
-    button.addEventListener("click", () => {
-      taxMode = button.dataset.tax;
-      $("#taxMode").value = taxMode;
-      $$(".tax-option").forEach((option) => {
-        const active = option === button;
-        option.classList.toggle("active", active);
-        option.setAttribute("aria-pressed", String(active));
-      });
+  $$('input[name="vehicle"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      $$(".vehicle-option").forEach((card) => card.classList.toggle("selected", card.contains(radio) && radio.checked));
+      selectedReviewVehicle = selectedFormVehicle();
       updateFare();
     });
   });
 
-  $$('input[name="vehicle"]').forEach((radio) => {
-    radio.addEventListener("change", () => {
-      $$(".vehicle-option").forEach((card) => card.classList.toggle("selected", card.contains(radio) && radio.checked));
-      updateFare();
+  $$("[data-review-vehicle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedReviewVehicle = button.dataset.reviewVehicle;
+      const radio = $('input[name="vehicle"][value="' + selectedReviewVehicle + '"]');
+      if (radio) radio.checked = true;
+      $$(".vehicle-option").forEach((card) => {
+        const input = $('input[name="vehicle"]', card);
+        card.classList.toggle("selected", input && input.value === selectedReviewVehicle);
+      });
+      updateFareCards();
     });
+  });
+
+  $("#reviewTolls").addEventListener("change", (event) => {
+    tollsIncluded = event.target.checked;
+    $("#tollStateLabel").textContent = tollsIncluded ? "INCLUSIVE FARE" : "EXCLUDED FROM FARE";
+  });
+  $("#reviewGst").addEventListener("change", (event) => {
+    addGst = event.target.checked;
+    updateReviewFare();
   });
 
   $$(".route-card").forEach((button) => {
@@ -355,21 +369,99 @@
     return { stops, date, pickupTime, extra };
   }
 
+  function updateSummaryRoute() {
+    const details = currentTripDetails();
+    $("#reviewPickup").textContent = pickup.value.trim();
+    $("#reviewDrop").textContent = drop.value.trim() || (trip === "hourly" ? "Local hourly rental" : "Destination");
+    $("#reviewDropLabel").textContent = trip === "hourly" ? "DROP / LOCAL AREA" : "DROP LOCATION";
+    $("#reviewStopsRow").hidden = details.stops.length === 0;
+    $("#reviewStops").textContent = details.stops.join(" → ");
+    const meta = [];
+    meta.push(details.date ? "Date: " + details.date : "");
+    meta.push(details.pickupTime ? "Pickup: " + details.pickupTime : "");
+    meta.push(...details.extra);
+    if (trip !== "hourly" && distance.value) meta.push("Approx. distance: " + distance.value + " km");
+    meta.push("Passengers: " + $("#passengers").value);
+    $("#reviewTripMeta").textContent = meta.filter(Boolean).join("  ·  ");
+    const included = $("#reviewInclusions");
+    const distanceLine = trip === "hourly" ? "Rental package: " + rentalHours + " hours" :
+      (trip === "round-trip" ? "Minimum included distance: " + (roundTripDays() * minimumKmPerDay) + " km; entered route distance: " + (distance.value || "not entered") + " km one way" :
+      "Estimated trip distance: " + (distance.value || "not entered") + " km");
+    included.innerHTML = "";
+    [
+      distanceLine,
+      "Air-conditioned vehicle with driver, subject to vehicle availability",
+      "Base fare and fuel charges as reflected in the estimate",
+      "Driver allowance and toll/state-tax treatment as confirmed in the final quote"
+    ].forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      included.append(li);
+    });
+  }
+
+  function showFareReview() {
+    selectedReviewVehicle = selectedFormVehicle();
+    $("#reviewTitle").textContent = (trip === "round-trip" ? "Round Trip" : trip === "hourly" ? "Hourly Rental" : "One-Way Trip") + " — Fare Summary";
+    updateSummaryRoute();
+    updateFareCards();
+    fareReview.hidden = false;
+    document.body.classList.add("fare-review-active");
+    $("#reviewTermsError");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function closeFareReview() {
+    fareReview.hidden = true;
+    document.body.classList.remove("fare-review-active");
+    status.textContent = "";
+    $("#booking").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     status.textContent = "";
     if (!form.reportValidity()) return;
+    if (trip !== "hourly" && (!Number(distance.value) || Number(distance.value) <= 0)) {
+      status.textContent = "Please enter the approximate route distance before checking your fare.";
+      distance.focus();
+      return;
+    }
+    showFareReview();
+  });
+
+  $("#reviewBack").addEventListener("click", closeFareReview);
+  $("#reviewBackTop").addEventListener("click", closeFareReview);
+
+  $$("[data-policy-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const details = $("#" + link.dataset.policyLink);
+      if (details) details.open = true;
+    });
+  });
+
+  $("#confirmBooking").addEventListener("click", () => {
+    const terms = $("#acceptTerms");
+    const error = $("#termsError");
+    if (!terms.checked) {
+      error.textContent = "Please accept the Terms & Conditions and Refund Policy to continue.";
+      terms.focus();
+      return;
+    }
+    error.textContent = "";
 
     let whatsapp = String(config.whatsappNumber || "").replace(/\D/g, "");
     if (whatsapp.length === 10) whatsapp = "91" + whatsapp;
     if (!whatsapp) {
-      status.textContent = "Please add your WhatsApp number in assets/js/site-config.js before using booking enquiries.";
+      error.textContent = "Please configure the WhatsApp number in assets/js/site-config.js.";
       return;
     }
 
     const details = currentTripDetails();
+    const baseFare = fareForVehicle(selectedReviewVehicle);
+    const gst = baseFare && addGst ? Math.round(baseFare * gstRate / 100) : 0;
+    const finalEstimate = baseFare === null ? "To be quoted" : money.format(baseFare + gst);
     const lines = [
-      "CAB BOOKING ENQUIRY — " + brand,
+      "CAB BOOKING REQUEST — " + brand,
       "Trip type: " + tripLabel(),
       "Pickup: " + pickup.value.trim(),
       "Destination: " + (drop.value.trim() || "Local hourly rental"),
@@ -377,21 +469,21 @@
       "Date: " + details.date,
       "Pickup time: " + details.pickupTime,
       ...details.extra,
-      "Distance: " + (trip === "hourly" ? "Hourly package" : (distance.value ? distance.value + " km one-way (estimate)" : "Not specified")),
-      "Vehicle: " + selectedVehicle(),
-      "Rate: " + (trip === "hourly" ? money.format(perHour[selectedVehicle()]) + "/hour" : money.format(perKm[selectedVehicle()]) + "/km"),
+      "Distance: " + (trip === "hourly" ? "Hourly package" : distance.value + " km (approx.)"),
+      "Vehicle: " + selectedReviewVehicle,
       "Passengers: " + $("#passengers").value,
-      "Tolls & taxes preference: " + (taxMode === "included" ? "Included in quote" : "Excluded from quote"),
+      "Toll & state tax: " + (tollsIncluded ? "Inclusive fare requested" : "Excluded from fare"),
+      "GST: " + (addGst ? gstRate + "% (" + money.format(gst) + ")" : "Not added"),
       "Customer name: " + $("#customerName").value.trim(),
       "Customer mobile: " + $("#customerPhone").value.trim(),
       "Email: " + ($("#customerEmail").value.trim() || "Not provided"),
-      "Estimated amount: " + fareAmount.textContent,
+      "Estimated fare: " + finalEstimate,
       "",
-      "Please confirm vehicle availability and final fare. This is a booking enquiry, not a confirmed reservation."
+      "Terms and refund policy accepted. Please confirm vehicle availability, tax treatment and final fare. This is a booking request, not a confirmed reservation."
     ];
     const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
     const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) status.textContent = "Your browser blocked the WhatsApp tab. Please allow pop-ups and submit again.";
+    if (!opened) error.textContent = "Your browser blocked the WhatsApp tab. Please allow pop-ups and try again.";
   });
 
   // Initialise Bangalore as the default pickup and the Outstation one-way view.
