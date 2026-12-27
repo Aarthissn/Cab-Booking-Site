@@ -478,6 +478,7 @@
       ...details.extra,
       "Distance: " + (trip === "hourly" ? "Hourly package" : distance.value + " km (approx.)"),
       "Vehicle: " + selectedReviewVehicle,
+      "Rate: " + (trip === "hourly" ? money.format(perHour[selectedReviewVehicle]) + "/hour" : money.format(ratePerKm(selectedReviewVehicle)) + "/km"),
       "Passengers: " + $("#passengers").value,
       "Toll & state tax: " + (tollsIncluded ? "Inclusive fare requested" : "Excluded from fare"),
       "GST: " + (addGst ? gstRate + "% (" + money.format(gst) + ")" : "Not added"),
